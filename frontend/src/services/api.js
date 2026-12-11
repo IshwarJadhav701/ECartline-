@@ -1,10 +1,17 @@
 /* ===== ECartline Centralized API Service ===== */
 
-// Uses Vite proxy in development (/api -> http://localhost:3000), or targets port 3000 directly when opened from Apache, Live Server or build
+// Uses Vite proxy in development (/api -> http://localhost:3000), or targets port 3000 directly when opened from local server
+const isLocalhost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname.endsWith(".local"));
+
 const API_BASE =
-  typeof window !== "undefined" && window.location.port !== "3000" && window.location.port !== "5173"
+  import.meta.env.VITE_API_URL ||
+  (isLocalhost && window.location.port !== "3000" && window.location.port !== "5173"
     ? "http://localhost:3000"
-    : "";
+    : "");
 
 export const getToken = () => {
   try {

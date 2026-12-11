@@ -28,17 +28,17 @@ export default function Footer() {
       <footer className="site-footer">
         <div className="container ftop">
           <div className="fcol">
-            <h2 className="logo" style={{ color: "#fff", display: "inline-block", marginBottom: "14px" }}>
+            <Link to="/" className="logo footer-logo" aria-label="ECartline Home">
               E<span>Cartline</span>
-            </h2>
-            <p style={{ color: "#94a3b8", fontSize: "0.88rem", lineHeight: "1.6" }}>
+            </Link>
+            <p>
               Smart products. Better everyday. Delivering authentic electronics, smartphones, fashion, home essentials, and lifestyle brands with fast pan-India delivery.
             </p>
-            <div className="social" style={{ marginTop: "14px", display: "flex", gap: "10px" }}>
-              <span className="soc-badge" title="Twitter / X">𝕏</span>
-              <span className="soc-badge" title="Facebook">f</span>
-              <span className="soc-badge" title="Instagram">📸</span>
-              <span className="soc-badge" title="LinkedIn">in</span>
+            <div className="social">
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="soc-badge" title="Twitter / X" aria-label="Twitter">𝕏</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="soc-badge" title="Facebook" aria-label="Facebook">f</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="soc-badge" title="Instagram" aria-label="Instagram">📸</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="soc-badge" title="LinkedIn" aria-label="LinkedIn">in</a>
             </div>
           </div>
 
@@ -74,23 +74,14 @@ export default function Footer() {
             <p style={{ color: "#94a3b8", fontSize: "0.85rem", marginBottom: "12px" }}>
               Subscribe for exclusive seasonal offers, discount coupons & new gadget launches.
             </p>
-            <form className="newsletter" onSubmit={handleNewsletter} style={{ display: "flex", gap: "6px" }}>
+            <form className="newsletter" onSubmit={handleNewsletter}>
               <input
                 type="email"
                 name="newsletter_email"
                 placeholder="Enter your email"
                 required
-                style={{
-                  flex: 1,
-                  padding: "8px 12px",
-                  borderRadius: "var(--r-sm)",
-                  border: "1px solid #334155",
-                  background: "#1e293b",
-                  color: "#fff",
-                  fontSize: "0.88rem"
-                }}
               />
-              <button type="submit" className="btn" style={{ minWidth: "80px", padding: "8px 14px", fontSize: "0.85rem" }}>
+              <button type="submit" className="btn">
                 Join
               </button>
             </form>
