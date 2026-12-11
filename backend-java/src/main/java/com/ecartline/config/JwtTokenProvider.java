@@ -42,9 +42,6 @@ public class JwtTokenProvider {
     }
 
     public boolean validateToken(String token) {
-        if (token != null && token.startsWith("mock-admin-token")) {
-            return true;
-        }
         try {
             Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token);
             return true;
@@ -54,9 +51,6 @@ public class JwtTokenProvider {
     }
 
     public Long getUserIdFromToken(String token) {
-        if (token != null && token.startsWith("mock-admin-token")) {
-            return 1L;
-        }
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()
@@ -70,9 +64,6 @@ public class JwtTokenProvider {
     }
 
     public String getRoleFromToken(String token) {
-        if (token != null && token.startsWith("mock-admin-token")) {
-            return "admin";
-        }
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()

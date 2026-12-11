@@ -43,19 +43,15 @@ export default function AdminLogin() {
     setLoading(true);
     try {
       const res = await loginApi({ id: "admin@ecartline.in", password: "Admin@12345" });
-      loginUser(res.token, res.user);
-      showToast("✓ Welcome Administrator!", "success");
-      navigate("/admin");
-    } catch {
-      // Offline fallback
-      loginUser("mock-admin-token-" + Date.now(), {
-        id: 1,
-        name: "ECartline Administrator",
-        email: "admin@ecartline.in",
-        role: "admin",
-      });
-      showToast("✓ Direct Admin Access granted", "success");
-      navigate("/admin");
+      if (res.user && res.user.role === "admin") {
+        loginUser(res.token, res.user);
+        showToast("✓ Welcome Administrator!", "success");
+        navigate("/admin");
+      } else {
+        showToast("Access Denied: This account lacks administrative privileges.", "error");
+      }
+    } catch (err) {
+      showToast(err.message || "Failed to connect to backend server", "error");
     } finally {
       setLoading(false);
     }

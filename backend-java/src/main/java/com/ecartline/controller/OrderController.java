@@ -52,7 +52,7 @@ public class OrderController {
         return ResponseEntity.ok(Map.of("success", true, "data", order));
     }
 
-    @PostMapping("/{id}/cancel")
+    @RequestMapping(value = "/{id}/cancel", method = {RequestMethod.POST, RequestMethod.PUT})
     public ResponseEntity<ApiResponse> cancelOrder(
             @AuthenticationPrincipal UserPrincipal principal,
             @PathVariable Long id) {

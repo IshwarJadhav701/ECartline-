@@ -7,8 +7,10 @@ const isLocalhost =
     window.location.hostname === "127.0.0.1" ||
     window.location.hostname.endsWith(".local"));
 
+const rawEnvApiUrl = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+
 const API_BASE =
-  import.meta.env.VITE_API_URL ||
+  rawEnvApiUrl ||
   (isLocalhost && window.location.port !== "3000" && window.location.port !== "5173"
     ? "http://localhost:3000"
     : "");
@@ -49,7 +51,7 @@ export const clearSession = () => {
 };
 
 // Generic fetch wrapper with Authorization header, timeout, and error handling
-export async function apiFetch(path, { method = "GET", body, timeout = 10000 } = {}) {
+export async function apiFetch(path, { method = "GET", body, timeout = 45000 } = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
   const headers = { "Content-Type": "application/json" };
@@ -86,7 +88,7 @@ export async function apiFetch(path, { method = "GET", body, timeout = 10000 } =
       err.status = 408;
       throw err;
     }
-    const err = new Error("Cannot reach the server. Please ensure the backend is running on port 3000.");
+    const err = new Error("Cannot reach the server. Please try again in a moment.");
     err.status = 0;
     throw err;
   } finally {
