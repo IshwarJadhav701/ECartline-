@@ -51,7 +51,7 @@ export const clearSession = () => {
 };
 
 // Generic fetch wrapper with Authorization header, timeout, and error handling
-export async function apiFetch(path, { method = "GET", body, timeout = 45000 } = {}) {
+export async function apiFetch(path, { method = "GET", body, timeout = 65000 } = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
   const headers = { "Content-Type": "application/json" };

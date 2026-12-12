@@ -5,7 +5,13 @@ const ToastContext = createContext(null);
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
 
-  const showToast = useCallback((message, duration = 3000) => {
+  const showToast = useCallback((message, durationOrType = 3000, maybeDuration) => {
+    const duration =
+      typeof durationOrType === "number"
+        ? durationOrType
+        : typeof maybeDuration === "number"
+          ? maybeDuration
+          : 3500;
     const id = Date.now() + Math.random().toString(36).substring(2, 6);
     setToasts((prev) => [...prev, { id, message }]);
     setTimeout(() => {
